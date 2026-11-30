@@ -64,7 +64,55 @@ function companyLink(label, symbol, href) {
     : `<li class="company-link is-missing">${content}<small>Eklenmedi</small></li>`;
 }
 
+function renderOsmanTosun(profile) {
+  const { name, title, url, email, phone, links } = profile;
+  const businessLogo = (name, file, width, height, alt = name) => {
+    const affiliate = links.affiliates.find((entry) => entry.name === name);
+    const image = `<img src="/assets/osman-tosun/${file}" width="${width}" height="${height}" alt="${escapeHtml(alt)}">`;
+    return affiliate ? `<a href="${escapeHtml(affiliate.url)}">${image}</a>` : image;
+  };
+  const contacts = [
+    email && ['mail', email, mailto(email)],
+    phone && ['phone', phone.replace(/^(\+90)(\d{3})(\d{3})(\d{2})(\d{2})$/, '$1 $2 $3 $4 $5'), `tel:${phone}`],
+    links.website && ['globe', new URL(links.website).hostname, links.website],
+    links.instagram && ['instagram', `@${new URL(links.instagram).pathname.split('/').filter(Boolean)[0]}`, links.instagram],
+  ].filter(Boolean);
+
+  return `<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#002a27">
+  <meta name="description" content="${escapeHtml(name)} dijital kartviziti.">
+  <link rel="canonical" href="${escapeHtml(url)}">
+  <link rel="stylesheet" href="/assets/osman-tosun/profile.css">
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/benotto_logo_yarinin_imzasi_vektor.svg">
+  <title>${escapeHtml(name)} | Benotto ID</title>
+</head>
+<body>
+  <main class="profile" aria-labelledby="profile-name">
+    <header>
+      <img class="benotto-logo" src="/assets/brand/benotto_logo_yarinin_imzasi_vektor.svg" width="386" height="179" alt="Benotto — Yarının İmzası">
+      <h1 id="profile-name">${escapeHtml(name)}</h1>
+      <p class="profile-title">${escapeHtml(title)}</p>
+    </header>
+    <div class="business-logo otto-logo">${businessLogo('Otto Spa Center', 'ottobeyaz.webp', 1280, 1280)}</div>
+    <hr class="divider divider-brands">
+    <div class="business-logo woom-logo">${businessLogo('WOOM', 'woom.webp', 397, 190, 'WOOM — Spa for Woman')}</div>
+    <hr class="divider divider-contact">
+    <ul class="contacts" aria-label="İletişim">
+      ${contacts.map(([symbol, label, href]) => `<li><a href="${escapeHtml(href)}">${icon(symbol)}<span>${escapeHtml(label)}</span></a></li>`).join('\n      ')}
+    </ul>
+  </main>
+</body>
+</html>
+`;
+}
+
 export function renderProfile(profile) {
+  if (profile.slug === 'osman-tosun') return renderOsmanTosun(profile);
+
   const { givenName, familyName, company, title, photo, description, phone, whatsapp, email, slug, url, links } = profile;
   const name = escapeHtml(profile.name);
   const initials = [givenName, familyName]
