@@ -12,12 +12,13 @@ const icons = {
 
 const htmlEntities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const escapeHtml = (value) => value.replace(/[&<>"']/g, (character) => htmlEntities[character]);
+const brandLogo = '/assets/brand/benotto_logo_yarinin_imzasi_vektor.svg';
 
 function icon(name) {
   return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${icons[name]}</svg>`;
 }
 
-function layout({ title, description, canonical = '', main }) {
+function layout({ title, description, canonical = '', basePath, main }) {
   return `<!doctype html>
 <html lang="tr">
 <head>
@@ -26,14 +27,14 @@ function layout({ title, description, canonical = '', main }) {
   <meta name="theme-color" content="#192f24">
   <meta name="description" content="${escapeHtml(description)}">
   ${canonical ? `<link rel="canonical" href="${escapeHtml(canonical)}">` : ''}
-  <link rel="stylesheet" href="/assets/site.css">
-  <link rel="icon" type="image/svg+xml" href="/assets/brand/benotto_logo_yarinin_imzasi_vektor.svg">
+  <link rel="stylesheet" href="${basePath}/assets/site.css">
+  <link rel="icon" type="image/svg+xml" href="${basePath}${brandLogo}">
   <title>${escapeHtml(title)} | Benotto ID</title>
 </head>
 <body>
   <div class="page">
     <header class="masthead">
-      <img class="logo" src="/assets/brand/benotto_logo_yarinin_imzasi_vektor.svg" width="386" height="179" alt="Benotto — Yarının İmzası">
+      <img class="logo" src="${basePath}${brandLogo}" width="386" height="179" alt="Benotto — Yarının İmzası">
       <p class="masthead-label">Dijital kartvizit</p>
     </header>
     ${main}
@@ -64,11 +65,11 @@ function companyLink(label, symbol, href) {
     : `<li class="company-link is-missing">${content}<small>Eklenmedi</small></li>`;
 }
 
-function renderOsmanTosun(profile) {
+function renderOsmanTosun(profile, basePath) {
   const { name, title, url, email, phone, links } = profile;
   const businessLogo = (name, file, width, height, alt = name) => {
     const affiliate = links.affiliates.find((entry) => entry.name === name);
-    const image = `<img src="/assets/osman-tosun/${file}" width="${width}" height="${height}" alt="${escapeHtml(alt)}">`;
+    const image = `<img src="${basePath}/assets/osman-tosun/${file}" width="${width}" height="${height}" alt="${escapeHtml(alt)}">`;
     return affiliate ? `<a href="${escapeHtml(affiliate.url)}">${image}</a>` : image;
   };
   const contacts = [
@@ -86,14 +87,14 @@ function renderOsmanTosun(profile) {
   <meta name="theme-color" content="#002a27">
   <meta name="description" content="${escapeHtml(name)} dijital kartviziti.">
   <link rel="canonical" href="${escapeHtml(url)}">
-  <link rel="stylesheet" href="/assets/osman-tosun/profile.css">
-  <link rel="icon" type="image/svg+xml" href="/assets/brand/benotto_logo_yarinin_imzasi_vektor.svg">
+  <link rel="stylesheet" href="${basePath}/assets/osman-tosun/profile.css">
+  <link rel="icon" type="image/svg+xml" href="${basePath}${brandLogo}">
   <title>${escapeHtml(name)} | Benotto ID</title>
 </head>
 <body>
   <main class="profile" aria-labelledby="profile-name">
     <header>
-      <img class="benotto-logo" src="/assets/brand/benotto_logo_yarinin_imzasi_vektor.svg" width="386" height="179" alt="Benotto — Yarının İmzası">
+      <img class="benotto-logo" src="${basePath}${brandLogo}" width="386" height="179" alt="Benotto — Yarının İmzası">
       <h1 id="profile-name">${escapeHtml(name)}</h1>
       <p class="profile-title">${escapeHtml(title)}</p>
     </header>
@@ -110,8 +111,8 @@ function renderOsmanTosun(profile) {
 `;
 }
 
-export function renderProfile(profile) {
-  if (profile.slug === 'osman-tosun') return renderOsmanTosun(profile);
+export function renderProfile(profile, basePath = '') {
+  if (profile.slug === 'osman-tosun') return renderOsmanTosun(profile, basePath);
 
   const { givenName, familyName, company, title, photo, description, phone, whatsapp, email, slug, url, links } = profile;
   const name = escapeHtml(profile.name);
@@ -119,13 +120,14 @@ export function renderProfile(profile) {
     .map((part) => Array.from(part)[0].toLocaleUpperCase('tr-TR'))
     .join('');
   const portrait = photo
-    ? `<img class="portrait" src="${escapeHtml(photo)}" width="152" height="152" alt="${name}, profil fotoğrafı">`
+    ? `<img class="portrait" src="${basePath}${escapeHtml(photo)}" width="152" height="152" alt="${name}, profil fotoğrafı">`
     : `<div class="portrait portrait-placeholder" aria-hidden="true">${escapeHtml(initials)}</div>`;
 
   return layout({
     title: profile.name,
     description: description || `${profile.name} dijital kartviziti.`,
     canonical: url,
+    basePath,
     main: `<main class="card" aria-labelledby="profile-name">
       <section class="identity" aria-labelledby="profile-name">
         ${portrait}
@@ -143,7 +145,7 @@ export function renderProfile(profile) {
             ${contactAction('WhatsApp', 'whatsapp', whatsapp && `https://wa.me/${whatsapp.slice(1)}`)}
             ${contactAction('E-posta gönder', 'mail', email && mailto(email))}
           </div>
-          <a class="primary" href="/${slug}/${slug}.vcf" download="${slug}.vcf">
+          <a class="primary" href="${basePath}/${slug}/${slug}.vcf" download="${slug}.vcf">
             ${icon('contact')}<span>Rehbere kaydet</span>${icon('download')}
           </a>
         </section>
@@ -162,26 +164,28 @@ export function renderProfile(profile) {
   });
 }
 
-export function renderHome(profile) {
+export function renderHome(profile, basePath = '') {
   return layout({
     title: 'Dijital kartvizit',
     description: 'Benotto dijital kartvizit.',
+    basePath,
     main: `<main class="message-card">
       <h1>Dijital kartvizit</h1>
-      <a class="primary" href="/${profile.slug}">${icon('contact')}<span>${escapeHtml(profile.name)}</span></a>
+      <a class="primary" href="${basePath}/${profile.slug}">${icon('contact')}<span>${escapeHtml(profile.name)}</span></a>
     </main>`,
   });
 }
 
-export function renderNotFound() {
+export function renderNotFound(basePath = '') {
   return layout({
     title: 'Profil bulunamadı',
     description: 'Aradığınız dijital kartvizit bulunamadı.',
+    basePath,
     main: `<main class="message-card">
       <p class="message-code">404</p>
       <h1>Profil bulunamadı</h1>
       <p class="message-text">Kartvizitteki QR kodu yeniden tarayabilir veya adresi kontrol edebilirsiniz.</p>
-      <a class="primary" href="/"><span>Ana sayfaya dön</span></a>
+      <a class="primary" href="${basePath}/"><span>Ana sayfaya dön</span></a>
     </main>`,
   });
 }

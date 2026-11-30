@@ -52,19 +52,21 @@ function optionalUrl(value, label) {
   return url.href;
 }
 
-export function normalizeSite(data) {
-  const origin = optionalUrl(data.origin, 'origin');
-  if (!origin || origin !== `${new URL(origin).origin}/`) {
-    throw new Error('origin bir HTTPS alan adı olmalı.');
+export function normalizeSite(data, deploymentUrl = data.url ?? data.origin) {
+  const address = optionalUrl(deploymentUrl, 'Yayın adresi');
+  const url = address && new URL(address);
+  if (!url || url.search || url.hash || !/^(?:\/[a-z0-9._-]+)*\/?$/i.test(url.pathname)) {
+    throw new Error('Yayın adresi geçerli bir HTTPS site adresi olmalı.');
   }
   const featuredProfile = requiredText(data.featuredProfile, 'featuredProfile');
   if (!isProfileSlug(featuredProfile)) {
     throw new Error('featuredProfile geçerli bir profil adı olmalı.');
   }
-  return { origin: new URL(origin).origin, featuredProfile };
+  const basePath = url.pathname.replace(/\/$/, '');
+  return { siteUrl: `${url.origin}${basePath}`, basePath, featuredProfile };
 }
 
-function normalizeProfile(data, slug, origin) {
+function normalizeProfile(data, slug, siteUrl) {
   object(data, 'Profil');
   const givenName = requiredText(data.givenName, 'givenName');
   const familyName = requiredText(data.familyName, 'familyName');
@@ -74,7 +76,7 @@ function normalizeProfile(data, slug, origin) {
 
   return {
     slug,
-    url: `${origin}/${slug}`,
+    url: `${siteUrl}/${slug}/`,
     givenName,
     familyName,
     name: `${givenName} ${familyName}`,
@@ -101,7 +103,7 @@ function normalizeProfile(data, slug, origin) {
   };
 }
 
-export async function loadProfiles(root, origin) {
+export async function loadProfiles(root, siteUrl) {
   const directory = join(root, 'profiles');
   const files = (await readdir(directory, { withFileTypes: true }))
     .filter((file) => file.isFile() && file.name.endsWith('.json'))
@@ -112,7 +114,7 @@ export async function loadProfiles(root, origin) {
     const slug = file.slice(0, -5);
     try {
       if (!isProfileSlug(slug)) throw new Error('Dosya adı geçerli bir profil yolu olmalı.');
-      const profile = normalizeProfile(await readJson(join(directory, file)), slug, origin);
+      const profile = normalizeProfile(await readJson(join(directory, file)), slug, siteUrl);
       if (profile.photo) await access(join(root, profile.photo.slice(1)));
       return profile;
     } catch (error) {

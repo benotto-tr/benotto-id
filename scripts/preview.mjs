@@ -33,7 +33,7 @@ function resolvePath(path) {
   return assetsPattern.test(asset) && types[extname(asset).toLowerCase()] ? asset : null;
 }
 
-const output = await build();
+const output = await build({ preview: true });
 const port = Number(process.env.PORT ?? 4173);
 const host = '127.0.0.1';
 

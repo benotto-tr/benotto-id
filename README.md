@@ -34,21 +34,23 @@ Bilgisi hazır olmayan alanlara `null` yazın. İletişim seçenekleri veri giri
 2. Ad, soyad ve paylaşılacak alanları değiştirin. Hazır olmayan alanları boş bırakın.
 3. `npm run dev` ile ön izlemeyi başlatın ve `http://127.0.0.1:4173/kisi-2` adresini açın. Yeni profil için ortak tasarım dosyalarında değişiklik gerekmez.
 
-JSON dosyasının adı kalıcı adresi belirler. Yalnızca küçük Latin harfleri, rakamlar ve aralarında kısa çizgi kullanın. `assets` ve `404` adresleri ayrılmıştır. QR kod ve NFC etiketi için tam HTTPS adresini, örneğin `https://id.benotto.com.tr/osman-tosun`, kullanın. Bilgileri güncellerken dosya adını koruyun. Ana sayfadaki bağlantıyı değiştirmek için `site.json` içindeki `featuredProfile` alanını düzenleyin.
+JSON dosyasının adı kalıcı adresi belirler. Yalnızca küçük Latin harfleri, rakamlar ve aralarında kısa çizgi kullanın. `assets` ve `404` adresleri ayrılmıştır. QR kod ve NFC etiketi için GitHub Pages dağıtımı doğrulandıktan sonra tam HTTPS profil adresini kullanın. Bilgileri güncellerken dosya adını koruyun. Ana sayfadaki bağlantıyı değiştirmek için `site.json` içindeki `featuredProfile` alanını düzenleyin.
 
 ## Dosya yapısı ve barındırma
 
 | Konum | İçerik |
 | --- | --- |
 | `profiles/` | Kişi başına bir JSON dosyası. |
-| `site.json` | Kalıcı alan adı ve ana sayfadan açılan profil. |
+| `site.json` | Yayın adresi (`url`) ve ana sayfadan açılan profil. |
 | `assets/` | Ortak CSS, orijinal SVG logo, yerel yazı tipi ve eklendikçe profil fotoğrafları. |
 | `scripts/profiles.mjs` | Profil ve site verisinin okunması ve doğrulanması. |
 | `scripts/render.mjs` | Profil, ana sayfa ve 404 için ortak HTML şablonları. |
 | `scripts/vcard.mjs` | UTF-8 vCard 3.0 üretimi. |
 | `scripts/build.mjs`, `scripts/preview.mjs` | Statik çıktı üretimi ve yerel HTTP ön izleme. |
 
-Dağıtım gerektiğinde `npm run build` komutu `dist/` dizinini üretir. Statik barındırıcıda yalnızca bu dizini kullanın. Profil adreslerini (ör. `/osman-tosun`) ilgili `/osman-tosun/index.html` dosyasına içten yönlendirin. Bulunamayan yollar için `404.html` dosyasını HTTP 404 durum koduyla, VCF dosyalarını ise `text/vcard; charset=utf-8` türüyle sunun. HTML, CSS ve orijinal SVG logo için HTTP sıkıştırmasını etkinleştirin.
+GitHub’da **Settings → Pages → Build and deployment → Source** altında **GitHub Actions** seçin. Özel organizasyon depolarında Pages için desteklenen bir GitHub planı gerekir. `main` dalına her gönderimde iş akışı Node.js ile `npm run build` çalıştırır ve yalnızca `dist/` dizinini yayımlar. İlk dağıtım veya yeniden deneme için **Actions → GitHub Pages → Run workflow** üzerinden `main` dalını seçebilirsiniz.
+
+İş akışı GitHub Pages’in verdiği yayın adresini derlemeye aktarır. Yerel `npm run build`, bunun için `site.json` içindeki `url` değerini kullanır. Örneğin `https://benotto-tr.github.io/benotto-id` ayarıyla profil adresi `/benotto-id/osman-tosun/` olur. `npm run dev` ile yerel ön izleme `/osman-tosun` adresinden açılır.
 
 Bir yönetim paneli veya veritabanı eklendiğinde veri kaynağı `scripts/profiles.mjs` katmanında değiştirilebilir. Ortak şablon, vCard ve kalıcı URL yapısı aynı veri modeliyle çalışır.
 
