@@ -1,0 +1,285 @@
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("fonts/instrument-serif.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --canvas: #192f24;
+  --paper: #1c3127;
+  --profile: #233c2e;
+  --ink: #f5eee1;
+  --muted: #c4cbbd;
+  --line: #54675a;
+  --tile: #263b2f;
+  --accent: #d4be95;
+  --portrait: #2b4636;
+  --portrait-line: #9e8d70;
+  --action: #e2d1af;
+  --action-hover: #efdfbe;
+  --dark-ink: #29372c;
+  --serif: "Instrument Serif", Georgia, serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, p, ul { margin: 0; }
+a { color: inherit; }
+
+a:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 4px;
+}
+
+.page {
+  max-inline-size: 35rem;
+  padding: 1.125rem 1rem 2rem;
+  margin-inline: auto;
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 1rem;
+}
+
+.logo {
+  display: block;
+  inline-size: clamp(9.25rem, 32vw, 11rem);
+  block-size: auto;
+}
+
+.masthead-label, .message-code {
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.masthead-label { text-align: end; }
+
+.card, .message-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: .25rem;
+}
+
+.identity {
+  padding: 1.875rem 1.375rem 1.75rem;
+  border-radius: .1875rem .1875rem 0 0;
+  background: var(--profile);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.portrait {
+  display: block;
+  inline-size: 7.25rem;
+  block-size: 7.25rem;
+  margin-inline: auto;
+  border-radius: .125rem;
+  object-fit: cover;
+}
+
+.portrait-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--portrait);
+  color: var(--accent);
+  border: 1px solid var(--portrait-line);
+  font-family: var(--serif);
+  font-size: 3.15rem;
+  line-height: 1;
+  letter-spacing: -.025em;
+}
+
+h1 {
+  font-family: var(--serif);
+  font-size: clamp(3.1rem, 11vw, 4.25rem);
+  font-weight: 400;
+  line-height: .98;
+  letter-spacing: -.018em;
+  margin-block: 1.125rem .625rem;
+}
+
+.company {
+  color: var(--accent);
+  font-size: .9375rem;
+  font-weight: 600;
+}
+
+.role {
+  font-size: .875rem;
+  margin-block-start: .25rem;
+}
+
+.is-missing, .contact-action:disabled { color: var(--muted); }
+
+.bio {
+  margin: 1rem auto 0;
+  max-inline-size: 38ch;
+  color: var(--muted);
+}
+
+.details {
+  padding: 1.375rem 1.125rem 1.625rem;
+  border-block-start: 1px solid var(--line);
+}
+
+h2 {
+  margin-block-end: .75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+.contact-grid {
+  display: flex;
+  gap: .375rem;
+}
+
+.icon {
+  display: block;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  flex: none;
+}
+
+.contact-action .icon, .company-link .icon { color: var(--accent); }
+
+.contact-action, .primary, a.company-link {
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.contact-action {
+  display: flex;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .375rem;
+  min-block-size: 5.5rem;
+  padding: .625rem .25rem;
+  border: 1px solid var(--line);
+  border-radius: .1875rem;
+  background: var(--tile);
+  text-align: center;
+  text-decoration: none;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.contact-action:disabled { background: var(--paper); opacity: 1; }
+.contact-action small, .company-link small { font-size: .75rem; font-weight: 400; }
+
+.primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .625rem;
+  min-block-size: 3rem;
+  padding: .75rem 1rem;
+  border: 1px solid transparent;
+  border-radius: .1875rem;
+  background: var(--action);
+  color: var(--dark-ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.primary span { flex: 1; }
+.details .primary { margin-block-start: .625rem; }
+.primary:hover { background: var(--action-hover); }
+a.contact-action:hover, a.company-link:hover { background: var(--profile); }
+a.contact-action:hover { border-color: var(--muted); }
+
+.company-section { margin-block-start: 1.5rem; }
+.company-section h2 { margin-block-end: .5rem; }
+
+.company-links {
+  list-style: none;
+  padding: 0;
+  border-block-end: 1px solid var(--line);
+}
+
+.company-link {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  min-block-size: 2.875rem;
+  padding: .5rem .125rem;
+  border-block-start: 1px solid var(--line);
+  font-size: .875rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.company-link small { margin-inline-start: auto; white-space: nowrap; }
+.company-link .icon { inline-size: 1.125rem; block-size: 1.125rem; }
+
+.message-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.message-card h1 { margin-block: .5rem 0; }
+.message-text { color: var(--muted); margin-block-start: 1rem; max-inline-size: 33ch; }
+.message-card .primary { margin-block-start: 1.5rem; }
+
+@media (max-width: 27rem) {
+  .contact-action { min-block-size: 6.25rem; }
+  .contact-label {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-block-size: 2.5em;
+  }
+}
+
+@media (max-width: 22rem) {
+  .contact-grid { flex-direction: column; }
+  .contact-action {
+    flex-direction: row;
+    flex-basis: auto;
+    inline-size: 100%;
+    justify-content: flex-start;
+    gap: .625rem;
+    min-block-size: 2.875rem;
+    padding-inline: .75rem;
+  }
+  .contact-label { display: inline; min-block-size: 0; }
+  .contact-action small { margin-inline-start: auto; }
+}
+
+@media (min-width: 34rem) {
+  .page { padding: 2rem 1.5rem 2.75rem; }
+  .masthead { margin-block-end: 1.125rem; }
+  .identity { padding-block: 1.875rem; }
+  .details { padding-inline: 1.875rem; }
+  .contact-grid { gap: .625rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}

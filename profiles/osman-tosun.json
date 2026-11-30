@@ -1,0 +1,20 @@
+{
+  "givenName": "Osman",
+  "familyName": "Tosun",
+  "title": "Yönetim Kurulu Başkanı",
+  "company": "Benotto",
+  "description": null,
+  "photo": null,
+  "phone": "+905326848384",
+  "whatsapp": null,
+  "email": "benottoosman@gmail.com",
+  "links": {
+    "website": "https://benotto.com.tr",
+    "linkedin": null,
+    "instagram": "https://www.instagram.com/benottoosman/",
+    "affiliates": [
+      { "name": "Otto Spa Center", "url": "https://www.instagram.com/ottobeautyspa/" },
+      { "name": "WOOM", "url": "https://www.instagram.com/woomspa/" }
+    ]
+  }
+}
