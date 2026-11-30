@@ -1,0 +1,17 @@
+{
+  "givenName": "Osman",
+  "familyName": "Tosun",
+  "title": null,
+  "company": "Benotto",
+  "description": null,
+  "photo": null,
+  "phone": null,
+  "whatsapp": null,
+  "email": null,
+  "links": {
+    "website": null,
+    "linkedin": null,
+    "instagram": null,
+    "affiliates": []
+  }
+}
