@@ -66,7 +66,8 @@ function companyLink(label, symbol, href) {
 }
 
 function renderOsmanTosun(profile, basePath) {
-  const { name, title, url, email, phone, links } = profile;
+  const { name, givenName, familyName, title, url, email, phone, links } = profile;
+  const displayName = `${givenName} ${familyName.toLocaleUpperCase('tr-TR')}`;
   const businessLogo = (name, file, width, height, alt = name) => {
     const affiliate = links.affiliates.find((entry) => entry.name === name);
     const image = `<img src="${basePath}/assets/osman-tosun/${file}" width="${width}" height="${height}" alt="${escapeHtml(alt)}">`;
@@ -95,7 +96,7 @@ function renderOsmanTosun(profile, basePath) {
   <main class="profile" aria-labelledby="profile-name">
     <header>
       <img class="benotto-logo" src="${basePath}${brandLogo}" width="386" height="179" alt="Benotto — Yarının İmzası">
-      <h1 id="profile-name">${escapeHtml(name)}</h1>
+      <h1 id="profile-name">${escapeHtml(displayName)}</h1>
       <p class="profile-title">${escapeHtml(title)}</p>
     </header>
     <div class="business-logo otto-logo">${businessLogo('Otto Spa Center', 'ottobeyaz.webp', 1280, 1280)}</div>
